@@ -63,7 +63,7 @@
   ansible.builtin.lineinfile:
     path: /etc/rc.conf
     line: 'wireguard_interfaces="{{ wireguard_interface }}"'
-    regexp: "^#?( +)?wireguard_interface="
+    regexp: "^#?( +)?wireguard_interfaces="
   notify:
     - restart wireguard service
 
