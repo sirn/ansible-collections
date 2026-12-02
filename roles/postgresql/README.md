@@ -5,6 +5,9 @@ Configure [PostgreSQL](https://www.postgresql.org/).
 ## Supported platforms
 
 - FreeBSD with [s6 supervision](../s6/README.md) (`s6: true`)
+- Debian and Ubuntu with systemd, from the [PGDG](https://wiki.postgresql.org/wiki/Apt) repository
+
+On Debian and Ubuntu, the cluster lives at the Debian default paths, and `postgresql.conf.j2` is written to `conf.d/main.conf`. `postgresql_dir`, `postgresql_logger`, `postgresql_python_version`, `postgresql_group_create` and `postgresql_user_create` apply to FreeBSD only.
 
 ## Variables
 

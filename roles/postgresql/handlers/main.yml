@@ -19,3 +19,9 @@
   register: restart_postgresql_logger
   changed_when: restart_postgresql_logger is succeeded
   failed_when: restart_postgresql_logger is not succeeded
+
+- name: restart postgresql systemd
+  become: true
+  ansible.builtin.systemd:
+    name: "postgresql@{{ postgresql_version }}-main"
+    state: restarted
