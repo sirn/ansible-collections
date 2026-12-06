@@ -37,6 +37,7 @@
     src: wg.conf.j2
     dest: "/etc/wireguard/{{ wireguard_interface }}.conf"
     mode: "0600"
+  no_log: true
   notify:
     - restart wireguard systemd
 

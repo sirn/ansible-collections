@@ -60,6 +60,9 @@ Endpoint = {{ peer.endpoint }}
 {% if "public_key" in peer and peer.public_key %}
 PublicKey = {{ peer.public_key }}
 {% endif %}
+{% if "preshared_key" in peer and peer.preshared_key %}
+PresharedKey = {{ peer.preshared_key }}
+{% endif %}
 {% if "persistent_keepalive" in peer and peer.persistent_keepalive %}
 PersistentKeepalive = {{ peer.persistent_keepalive }}
 {% endif %}

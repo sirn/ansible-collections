@@ -25,6 +25,11 @@
               - 10.0.0.0/8
             endpoint: 198.51.100.1:51820
             public_key: test-public-key
+            preshared_key: test-preshared-key
+          - name: test-peer-without-psk
+            allowed_ips:
+              - 192.0.2.3/32
+            public_key: test-public-key-2
             persistent_keepalive: 25
 
     - name: render wireguard configuration
@@ -50,3 +55,5 @@
           - wireguard_conf is search('Endpoint = 198.51.100.1:51820')
           - wireguard_conf is search('PublicKey = test-public-key')
           - wireguard_conf is search('PersistentKeepalive = 25')
+          - wireguard_conf is search('PresharedKey = test-preshared-key')
+          - wireguard_conf | regex_findall('PresharedKey') | length == 1

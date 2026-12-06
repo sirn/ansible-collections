@@ -54,6 +54,7 @@ List of peers. Each entry may contain:
 - `allowed_ips`: list of routed networks or addresses
 - `endpoint`: remote `host:port`
 - `public_key`: peer public key
+- `preshared_key`: optional pre-shared key for the peer. Keep it in an encrypted variable file.
 - `persistent_keepalive`: keepalive interval in seconds
 
 #### wireguard_port
